@@ -20,6 +20,7 @@ pub fn build(b: *std.Build) void {
         .host_name = @as([]const u8, "TurboRacers"), // the engine host, branded: loads turbo_racers without --game
         .default_game = @as([]const u8, "turbo_racers"),
         .app_name = @as([]const u8, "Turbo Racers"), // per-user folders: ~/.config/turbo-racers, %APPDATA%/MacroEngine/Turbo Racers, ...
+        .host_modules = @as([]const u8, "input,physics,audio,render"), // only what the game uses (no net); platform + media come with them
     });
 
     // ---- game library: links only macro_core; every other subsystem is reached via interfaces.
@@ -47,6 +48,8 @@ pub fn build(b: *std.Build) void {
     const sim = engine.artifact("macro_sim");
     b.getInstallStep().dependOn(&b.addInstallArtifact(sim, .{ .dest_dir = .{ .override = .bin } }).step);
     b.installDirectory(.{ .source_dir = b.path("assets"), .install_dir = .bin, .install_subdir = "assets" });
+    // The engine's own assets the game can reach as engine:// (the UI's default font, Noto Sans: OFL)
+    b.installDirectory(.{ .source_dir = engine.path("assets/fonts"), .install_dir = .bin, .install_subdir = "engine_assets/fonts" });
 
     // ---- zig build train -- <imitate|evolve|bench|eval> ...: the C++ trainer (tools/train/turbo_train.cpp).
     //      Links the headless simulation library directly; runs several simulations on the engine's job system.

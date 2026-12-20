@@ -12,6 +12,11 @@ python -m http.server -d zig-out/web 8000      # then open http://localhost:8000
                                   # URL options: ?seed=123&laps=1&cars=6&neural=2
 ```
 
+**The engine** is a Zig package (`build.zig.zon`): the first `zig build` downloads the pinned MacroEngine commit
+from GitHub and checks it by hash; only the engine modules the game uses are compiled (`host_modules` in
+`build.zig`). Working on the engine too? Build against your checkout: `zig build --fork=../MacroEngine`.
+Newer engine: `zig fetch --save=macro_engine https://github.com/kenjiShizuka8965/Macro/archive/<commit>.tar.gz`.
+
 **Visual Studio (Windows, MSVC, C++20).** Keep `MacroEngine` and `TurboRacers` side by side, then:
 
 ```
