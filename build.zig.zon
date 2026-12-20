@@ -8,8 +8,8 @@
         // engine instead (engine work): zig build --fork=../MacroEngine. To move to a newer engine commit:
         //   zig fetch --save=macro_engine https://github.com/kenjiShizuka8965/Macro/archive/<commit>.tar.gz
         .macro_engine = .{
-            .url = "https://github.com/kenjiShizuka8965/Macro/archive/06d2dde139624c35ae888ba59f3464cf023ffb788f81cdf9634a41a72e1f9ca5.tar.gz",
-            .hash = "macro_engine-0.1.0-OS-lrliC7gL9da5hNWET2V12N0rs7UOGLmuPrNzM2833",
+            .url = "https://github.com/kenjiShizuka8965/Macro/archive/20523a3cea46ecb0eea722cac8afbf96e038776af5251f03a039e539a09cd5e7.tar.gz",
+            .hash = "macro_engine-0.1.0-OS-lrimr7gKtqPeHeQ-gTbpeK0AfdFzGppuM3LXVDR0T",
         },
     },
     .paths = .{ "build.zig", "build.zig.zon", "src", "assets", "tools", "python", "README.md" },

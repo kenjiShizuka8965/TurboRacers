@@ -48,8 +48,8 @@ pub fn build(b: *std.Build) void {
     const sim = engine.artifact("macro_sim");
     b.getInstallStep().dependOn(&b.addInstallArtifact(sim, .{ .dest_dir = .{ .override = .bin } }).step);
     b.installDirectory(.{ .source_dir = b.path("assets"), .install_dir = .bin, .install_subdir = "assets" });
-    // The engine's own assets the game can reach as engine:// (the UI's default font, Noto Sans: OFL)
-    b.installDirectory(.{ .source_dir = engine.path("assets/fonts"), .install_dir = .bin, .install_subdir = "engine_assets/fonts" });
+    // The engine's own assets the host's modules use (engine://...): only those (none for this host: no UI, no VR)
+    b.installDirectory(.{ .source_dir = engine.namedWriteFiles("engine_assets").getDirectory(), .install_dir = .bin, .install_subdir = "engine_assets" });
 
     // ---- zig build train -- <imitate|evolve|bench|eval> ...: the C++ trainer (tools/train/turbo_train.cpp).
     //      Links the headless simulation library directly; runs several simulations on the engine's job system.
