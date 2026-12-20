@@ -1,0 +1,12 @@
+# Preloaded at start-up (one URI per line)
+game://textures/car.png
+game://sounds/beep.wav
+game://sounds/go.wav
+game://sounds/crash.wav
+game://sounds/pickup.wav
+game://sounds/launch.wav
+game://sounds/boost.wav
+game://sounds/explosion.wav
+game://sounds/splat.wav
+game://sounds/shield.wav
+game://models/driver.mnn

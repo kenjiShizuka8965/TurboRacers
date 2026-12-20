@@ -1,0 +1,12 @@
+.{
+    .name = .turbo_racers,
+    .version = "0.1.0",
+    .fingerprint = 0xdea1cd781cd272be,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{
+        // Switch to a git URL + hash for a standalone checkout:
+        //   zig fetch --save git+https://github.com/<you>/MacroEngine
+        .macro_engine = .{ .path = "../MacroEngine" },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "src", "assets", "tools", "python", "README.md" },
+}

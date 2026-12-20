@@ -1,0 +1,15 @@
+budgets.txt
+locale/en/captions.ftl
+manifest.txt
+models/driver.mnn
+music/loop.wav
+sounds/beep.wav
+sounds/boost.wav
+sounds/crash.wav
+sounds/explosion.wav
+sounds/go.wav
+sounds/launch.wav
+sounds/pickup.wav
+sounds/shield.wav
+sounds/splat.wav
+textures/car.png

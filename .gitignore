@@ -1,0 +1,7 @@
+.zig-cache/
+zig-out/
+.hotreload/
+*.log
+__pycache__/
+user/
+vs/

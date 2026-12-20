@@ -1,0 +1,11 @@
+# Turbo Racers budgets (see MacroEngine core/Profiler.hpp). Checked live with --profile (overlay + log) and by
+# MacroEngine/tools/budgets/check_budgets.py against recordings and this folder.
+frame = 16.7                    # 60 fps average
+peak frame = 50                 # no hitch worse than 3 frames
+cpu = 8                         # main-thread work, ms
+render: draw calls = 400
+memory: process (MB) = 512
+memory: textures (MB) = 128
+asset total = 64 MB
+asset .ogg = 32 MB
+asset .png = 24 MB
