@@ -17,10 +17,10 @@ pub fn build(b: *std.Build) void {
     const engine = b.dependency("macro_engine", .{
         .target = target,
         .optimize = optimize,
-        .host_name = @as([]const u8, "TurboRacers"), // the engine host, branded: loads turbo_racers without --game
-        .default_game = @as([]const u8, "turbo_racers"),
-        .app_name = @as([]const u8, "Turbo Racers"), // per-user folders: ~/.config/turbo-racers, %APPDATA%/MacroEngine/Turbo Racers, ...
-        .host_modules = @as([]const u8, "input,physics,audio,render"), // only what the game uses (no net); platform + media come with them
+        .host_name = "TurboRacers", // the engine host, branded: loads turbo_racers without --game
+        .default_game = "turbo_racers",
+        .app_name = "Turbo Racers", // per-user folders: ~/.config/turbo-racers, %APPDATA%/MacroEngine/Turbo Racers, ...
+        .host_modules = "input,physics,audio,render", // only what the game uses (no net); platform + media come with them
     });
 
     // ---- game library: links only macro_core; every other subsystem is reached via interfaces.
