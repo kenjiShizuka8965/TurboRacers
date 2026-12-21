@@ -50,6 +50,8 @@ pub fn build(b: *std.Build) void {
     b.installDirectory(.{ .source_dir = b.path("assets"), .install_dir = .bin, .install_subdir = "assets" });
     // The engine's own assets the host's modules use (engine://...): only those (none for this host: no UI, no VR)
     b.installDirectory(.{ .source_dir = engine.namedWriteFiles("engine_assets").getDirectory(), .install_dir = .bin, .install_subdir = "engine_assets" });
+    // The licence notices of the engine and the libraries in it (required with every copy of the game)
+    b.installDirectory(.{ .source_dir = engine.namedWriteFiles("licenses").getDirectory(), .install_dir = .bin, .install_subdir = "licenses" });
 
     // ---- zig build train -- <imitate|evolve|bench|eval> ...: the C++ trainer (tools/train/turbo_train.cpp).
     //      Links the headless simulation library directly; runs several simulations on the engine's job system.
