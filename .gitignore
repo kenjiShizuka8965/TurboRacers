@@ -5,3 +5,4 @@ zig-out/
 __pycache__/
 user/
 vs/
+zig-pkg/
